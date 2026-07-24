@@ -20,9 +20,7 @@ from langchain_community.vectorstores import FAISS
 # TASK 1 : DOCUMENT LOADING & TEXT SPLITTING
 # ============================================================
 
-# ============================================================
-# TASK 1 : RICH KNOWLEDGE BASE & TEXT SPLITTING
-# ============================================================
+
 
 print("="*60)
 print("TASK 1 : DOCUMENT LOADING & TEXT SPLITTING")
