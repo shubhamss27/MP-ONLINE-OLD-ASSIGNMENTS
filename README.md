@@ -1,4 +1,4 @@
-# Cart-Pole Reinforcement Learning Agent Training using Deep Q-Network (DQN)
+# AI & Machine Learning Assignments Portfolio
 
 ## Student Details
 * **Name:** Shubham Kadwe
@@ -7,47 +7,44 @@
 
 ---
 
-## Objective
-The goal of this project is to implement, train, and evaluate a Deep Q-Network (DQN) Reinforcement Learning agent to balance an inverted pendulum on a motor-driven cart using the Gymnasium `CartPole-v1` environment.
+## Overview
+This repository contains a comprehensive collection of Artificial Intelligence and Machine Learning assignment projects. The topics span supervised machine learning classification, deep learning computer vision architectures (CNNs), and deep reinforcement learning (DQN).
 
 ---
 
-## Dataset / Environment Link
-[Gymnasium CartPole-v1 Environment](https://gymnasium.farama.org/environments/classic_control/cart_pole/)
+## Projects Summary
+
+| Assignment | Topic | Model / Algorithm | Primary Libraries |
+| :--- | :--- | :--- | :--- |
+| **Assignment 1** | Adult Census Income Classification | Decision Tree Classifier | `pandas`, `scikit-learn` |
+| **Assignment 2** | CIFAR-10 Image Classification | Convolutional Neural Network (CNN) | `tensorflow`, `keras` |
+| **Assignment 3** | Face Recognition (LFW Dataset) | CNN + Batch Normalization | `scikit-learn`, `tensorflow` |
+| **Assignment 4** | Brain Tumor / Cancer MRI Detection | Binary CNN Classifier | `tensorflow`, `scikit-learn` |
+| **Assignment 5** | Cart-Pole Control Agent | Deep Q-Network (DQN) | `gymnasium`, `tensorflow` |
 
 ---
 
-## Libraries Used
-* `gymnasium` - Reinforcement Learning environment engine
-* `tensorflow` / `keras` - Deep Q-Network neural function approximator
-* `numpy` - Matrix math and state representation processing
-* `matplotlib` - Episode score tracking and performance plotting
+## Detailed Project Breakdown
+
+### 1. Adult Census Income Classification
+* **Objective:** Classify whether an individual's annual income exceeds $50K using demographic census diagnostic features.
+* **Methodology:** Preprocessed missing indicators (`?`), applied `LabelEncoder` to categorical features, standardized inputs via `StandardScaler`, and evaluated performance using Precision, Recall, F1-Score, and a Confusion Matrix.
+
+### 2. CIFAR-10 Image Classification using CNN
+* **Objective:** Perform 10-class image classification on $32 \times 32$ RGB images from the CIFAR-10 dataset.
+* **Methodology:** Scaled pixel intensities to $[0.0, 1.0]$, built a multi-block 2D CNN architecture using `Conv2D`, `MaxPooling2D`, `BatchNormalization`, and `Dropout`, and saved validation performance curves.
+
+### 3. Face Recognition using CNN (LFW Dataset)
+* **Objective:** Train a CNN to identify human faces under unconstrained real-world environments ("in the wild").
+* **Methodology:** Fetched the Labeled Faces in the Wild (LFW) dataset, extracted single-channel grayscale face tensors, applied stratified split sampling, and evaluated class-wise precision and recall metrics.
+
+### 4. Cancer & Brain Tumor Detection using MRI Scans
+* **Objective:** Develop an automated deep learning diagnostic binary classifier to detect malignant tumor tissue in brain MRI scans.
+* **Methodology:** Rescaled grayscale MRI image arrays, built a binary CNN architecture using `sigmoid` output activations, and exported confusion matrix plots for diagnostic evaluation.
+
+### 5. Cart-Pole Reinforcement Learning Agent (DQN)
+* **Objective:** Train an autonomous RL agent to balance an inverted pendulum on a moving cart in the Gymnasium `CartPole-v1` environment.
+* **Methodology:** Implemented Deep Q-Learning (DQN) featuring an Experience Replay Buffer (`deque`), an $\epsilon$-greedy exploration strategy, and a Q-network function approximator.
 
 ---
 
-## Methodology
-
-### 1. Environment Understanding
-* **State Space (4D Continuous):** Cart position, cart velocity, pole angle, and pole velocity at tip.
-* **Action Space (2 Discrete):** Push cart left (`0`), Push cart right (`1`).
-* **Reward:** $+1$ for every time step the pole remains balanced upright.
-
-### 2. DQN Architecture & Strategy
-* **Experience Replay Buffer:** Uses a `deque` memory buffer (size = 2000) to store state transitions $(S, A, R, S', Done)$ and break temporal correlations.
-* **Epsilon-Greedy Policy:** Balances exploration vs. exploitation ($\epsilon$ decay from $1.0$ down to $0.01$).
-* **Q-Network:** Multilayer perceptron ($24 \rightarrow 24 \rightarrow 2$) with Mean Squared Error (MSE) loss and Adam optimizer.
-
-### 3. Model Training & Evaluation
-* Trained over 80 episodes with minibatch experience sampling.
-* Recorded total episode rewards and exported progress charts (`cartpole_training_curve.png`).
-
----
-
-## Results
-* **Reward Curve:** Generated plot curve demonstrating policy learning progression.
-* **Convergence:** Agent successfully balances cart-pole system for longer durations as $\epsilon$ decays.
-
----
-
-## Conclusion
-This assignment developed a Deep Q-Network (DQN) agent capable of mastering control policies in continuous-state, discrete-action RL environments. Preprocessing experience trajectories using replay buffers ensured stable loss minimization. A main limitation of standard DQN is overestimation bias in Q-values, which can be addressed using Double DQN (DDQN).
