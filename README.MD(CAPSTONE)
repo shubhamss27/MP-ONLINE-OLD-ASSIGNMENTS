@@ -1,0 +1,52 @@
+# 🩸 Blood Bank Management System (BBMS) RAG Chatbot
+
+An interactive, Retrieval-Augmented Generation (RAG) chatbot web application designed to answer technical and operational queries regarding the Blood Bank Management System (BBMS). The application combines FAISS vector similarity search with Google Gemini LLM to deliver grounded, context-aware answers without hallucinations.
+
+---
+
+### Student Details
+
+**Name:** Shubham Kadwe  
+**Registration Number:** 23MIP10137  
+**Application Number:** IN26012321
+
+
+## 🛠️ Tech Stack & Architecture
+
+- **Frontend Interface:** [Streamlit](https://streamlit.io/)
+- **Orchestration Framework:** [LangChain](https://www.langchain.com/)
+- **Vector Database:** [FAISS (Facebook AI Similarity Search)](https://github.com/facebookresearch/faiss)
+- **Text Embeddings:** HuggingFace `sentence-transformers/all-MiniLM-L6-v2`
+- **Large Language Model:** Google Gemini (`gemini-2.0-flash`)
+
+---
+
+## 📋 System Context & Domain Details
+
+The chatbot is pre-trained on documentation covering four key domain sections:
+
+1. **System Overview & Goals:** Tracking blood inventories, donor registrations, and hospital request fulfillment to minimize waste and streamline emergency donor matching.
+2. **Blood Groups & Inventory:** Management of 8 major blood categories (A+, A-, B+, B-, AB+, AB-, O+, O-), shelf-life monitoring, and storage temperature tracking.
+3. **User Roles & Permissions:** Granular access controls for System Administrators, Donors, and Hospital Personnel.
+4. **Security & Authentication:** Role-based access control (RBAC), JSON Web Tokens (JWT), SSL/TLS transmission encryption, and encrypted storage for health records.
+
+---
+
+## ✨ Key Features
+
+- **Semantic Vector Search:** Converts knowledge base sections into high-dimensional vector embeddings for precise fact retrieval.
+- **Grounded AI Generation:** Passes relevant document excerpts directly to Google Gemini to prevent the AI from fabricating information.
+- **Interactive Chat Interface:** Built-in web UI featuring message history and persistent chat session state.
+- **API Resilience:** Built-in exception handling for Google Gemini API rate limits (`429 Resource Exhausted`) and key validation errors.
+
+---
+
+## 📁 Project Structure
+
+```text
+.
+├── app.py                     # Main Streamlit web application & RAG pipeline
+├── Capstone_RAG.py            # Terminal-based testing script
+├── sample_knowledge_base.txt  # Source documentation file
+├── requirements.txt           # Python package dependencies
+└── README.md                  # Detailed project documentation
