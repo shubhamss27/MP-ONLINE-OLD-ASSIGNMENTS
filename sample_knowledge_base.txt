@@ -1,0 +1,13 @@
+
+    SECTION 1: SYSTEM OVERVIEW AND GOALS
+    The Blood Bank Management System (BBMS) is a web application designed to track blood inventories, donor registrations, and hospital request fulfillment. Its main objective is to reduce blood waste and speed up emergency donor matching.
+
+    SECTION 2: BLOOD GROUPS AND DONOR TRACKING
+    The platform tracks eight main blood categories: A positive, A negative, B positive, B negative, AB positive, AB negative, O positive, and O negative. It monitors component shelf life, storage temperatures, and donor eligibility intervals.
+
+    SECTION 3: USER ROLES AND PERMISSIONS
+    There are three primary user roles in the system. System Administrators manage system settings and user accounts. Donors can view donation history and schedule appointments. Hospital users can create emergency requests for specific blood bags.
+
+    SECTION 4: SECURITY, AUTHENTICATION AND PRIVACY
+    Security features include JSON Web Token (JWT) based user authentication, role-based access control (RBAC), and SSL/TLS transmission encryption. Sensitive donor health records are encrypted at rest following strict data protection standards.
+    
